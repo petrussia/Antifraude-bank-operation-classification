@@ -2,6 +2,11 @@
 
 Учебный проект по прогнозированию неподтверждённых банковских операций.
 
+## Первая неделя
+
+- [Бейзлайн и временная валидация](week1_baseline.ipynb) · [Открыть ноутбук в Colab](https://colab.research.google.com/github/petrussia/Antifraude-bank-operation-classification/blob/main/week1_baseline.ipynb)
+- [Формализация задачи, метрики и разбиение выборки](02_formalization.md)
+
 ## Загрузка данных
 
 Из каталога проекта запустите:
