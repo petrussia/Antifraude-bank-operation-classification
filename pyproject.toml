@@ -1,0 +1,22 @@
+[project]
+name = "antifraude-bank-operation-classification"
+version = "0.1.0"
+description = "Антифрод банковских операций · Data Fusion Contest 2026, задача «Страж»"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "duckdb>=2.0.1",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.17.2",
+    "nbformat>=5.11.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+]
+
+[tool.uv]
+package = false
