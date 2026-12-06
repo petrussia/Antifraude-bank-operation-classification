@@ -1,0 +1,35 @@
+{
+  "features": [
+    "amount",
+    "hour",
+    "weekday",
+    "channel_indicator_type",
+    "mcc_code",
+    "event_desc",
+    "pos_cd",
+    "screen_size",
+    "accept_language_missing",
+    "technical_missing_count",
+    "screen_ratio",
+    "screen_area",
+    "os_major",
+    "language_count",
+    "battery_status",
+    "operating_system_type__channel_indicator_type",
+    "event_type_nm__mcc_code",
+    "phone_voip_call_state__web_rdp_connection",
+    "developer_tools__compromised"
+  ],
+  "categorical": [
+    "channel_indicator_type",
+    "mcc_code",
+    "event_desc",
+    "pos_cd",
+    "screen_size",
+    "battery_status",
+    "operating_system_type__channel_indicator_type",
+    "event_type_nm__mcc_code",
+    "phone_voip_call_state__web_rdp_connection",
+    "developer_tools__compromised"
+  ]
+}
