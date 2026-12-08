@@ -37,6 +37,33 @@
 
 Для повторного запуска ноутбука Матвея скачайте данные и укажите путь к папке `data/` в переменной `DATA` первой ячейки кода. Ноутбук Петра скачивает нужные файлы самостоятельно.
 
+## Эксперименты в Colab и лучшая модель
+
+По Average Precision на 1–21 мая 2025 года лучшим стал **CatBoost `all_400`**. На 8 389 208 операциях он получил **AP 0,023700** и нашёл **96 RED** в первой тысяче. На повторной проверке 22–31 мая результат составил **AP 0,026828** и **117 RED** в первой тысяче. Этот период команда уже использовала в предыдущем раунде.
+
+| Эксперимент | Результаты |
+|---|---|
+| Первый раунд. Статистика обратной связи, контекст операции и ускорение активности | [Выполненный ноутбук](stage_02/research_experiments/guardian_research.ipynb) · [Модели и метрики](stage_02/research_experiments/results/) |
+| Второй раунд. Давность обратной связи, последовательности, суммы и параметры CatBoost | [Выполненный ноутбук](stage_02/research_round2/guardian_round2.ipynb) · [Открыть в Colab](https://colab.research.google.com/github/petrussia/Antifraude-bank-operation-classification/blob/main/stage_02/research_round2/guardian_round2.ipynb) · [Сравнение моделей](stage_02/research_round2/results/validation.csv) |
+| Проверка порядка операций в одну секунду для модели Ивана | [Репликация с зависимостями из репозитория](stage_02/order_audit/ivan_order_reference.ipynb) · [Проверка перестановкой](stage_02/order_audit/ivan_order_audit.ipynb) · [Метрики](stage_02/order_audit/reference/order_sensitivity.csv) |
+
+### Загрузка и применение лучшей модели
+
+[Скачать веса CatBoost](https://github.com/petrussia/Antifraude-bank-operation-classification/raw/refs/heads/main/stage_02/research_round2/results/all_400.cbm) · [Признаки, категории, параметры и версии библиотек](stage_02/research_round2/results/manifest.json) · [Результаты за 22–31 мая](stage_02/research_round2/results/holdout.csv).
+
+Модель использует 119 признаков, 400 деревьев глубины 6, шаг обучения 0,06 и seed 42. Для воспроизведения запустите ноутбук второго раунда в CPU-среде Colab. Разделы 1–4 загружают данные, строят профили обратной связи и формируют признаки с учётом семидневной задержки разметки. Обучение выполнено на данных по 24 апреля включительно.
+
+Для прогноза по готовым признакам загрузите веса из корня репозитория. Переменная `frame` ниже — pandas DataFrame с признаками из разделов 1–4 ноутбука. Больший балл соответствует более высокому приоритету проверки.
+
+```python
+from pathlib import Path
+from catboost import CatBoostClassifier
+
+weights = Path("stage_02/research_round2/results/all_400.cbm")
+model = CatBoostClassifier().load_model(str(weights))
+scores = model.predict(frame.loc[:, model.feature_names_], prediction_type="RawFormulaVal")
+```
+
 ## Загрузка данных
 
 Из каталога проекта запустите:
