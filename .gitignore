@@ -4,3 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 train_prepared.parquet
 submission_mad_z.csv
+.DS_Store
+*.zip
