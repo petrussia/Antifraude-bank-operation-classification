@@ -1,0 +1,8 @@
+набор,признаков,ROC_AUC,главные_признаки
+Все 119 признаков,119,0.999999711338031,"type_log_support, type_yellow_rate, type_red_rate"
+Без признаков-часов,105,0.999992947689481,"type_red_rate, desc_red_rate, event_type_nm"
+"Текущая операция, без часов",10,0.5896520729140049,"channel_indicator_type, channel_indicator_sub_type, operating_system_type"
+"Поведенческая история, без часов",69,0.7530382161637921,"dt_prev_same_device, new_device, new_os"
+"Обратная связь (RED/YELLOW), без часов",18,0.9999804394189007,"type_red_rate, desc_red_rate, user_yellow_all"
+"Редкость последовательности, без часов",4,0.5638179686154275,"surprise_channel1, surprise_desc1, surprise_type1"
+"Редкость суммы и интервала, без часов",4,0.5367451137806939,"dt_prev_midrank, amount_tail, dt_prev_tail"
