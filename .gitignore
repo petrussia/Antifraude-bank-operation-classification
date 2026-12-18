@@ -6,3 +6,4 @@ train_prepared.parquet
 submission_mad_z.csv
 .DS_Store
 *.zip
+.agents

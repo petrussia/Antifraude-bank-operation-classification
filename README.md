@@ -6,6 +6,10 @@
 
 [Работы всех четырёх участников](stage_03/README.md) · [Презентация команды](presentation/strazh_defense.pdf) · [Интерактивная версия](presentation/strazh_defense.html)
 
+[Общий сценарий защиты и вопросы](presentation/speech.md) · [Тексты участников для печати](presentation/speeches.pdf)
+
+На 15 слайдов запланировано 9 минут 20 секунд с передачей слова. В HTML стрелки переключают слайды, F включает полноэкранный режим. На слайдах 2 и 5 после Матвея продолжает Иван без переключения слайда.
+
 | Участник | Работа | Материалы |
 |---|---|---|
 | Пётр Петухов | Сравнение трёх моделей по сегментам, ошибки в первой тысяче, охват клиентов и парное сравнение вкладов TreeSHAP | [Выполненный ноутбук](stage_03/paired_review/guardian_stage4.ipynb) · [Запуск в Colab](https://colab.research.google.com/github/petrussia/Antifraude-bank-operation-classification/blob/main/stage_03/paired_review/guardian_stage4.ipynb) · [Интерактивный разбор](stage_03/paired_review/guardian_explorer.html) |
